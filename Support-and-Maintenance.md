@@ -13,11 +13,18 @@
 | Item | Owner |
 |---|---|
 | Your Plex API credentials, quota and access | Customer |
+| **Noticing that Plex changed their API** | **Customer / implementing partner** — see below |
 | The `ExternalSystem` record and site identity | Customer / implementing partner |
 | Which endpoints are enabled | Customer / implementing partner |
 | Extraction flows, connections and scheduling | Separate package; implementing partner |
 | Anything built on top of the landed data | Customer / implementing partner |
 | Local modifications to the installed models | Whoever made them |
+
+## The vendor dependency
+
+The models are a **snapshot of Plex's published API documentation**, taken on the dictionary date. Nothing Plex changes reaches an installed tenant on its own, and MFGx is not monitoring your Plex tenant or subscribed to their release notes on your behalf.
+
+MFGx maintains the generator and publishes new accelerator versions when the dictionary is re-harvested. **Deciding when to take one, and noticing that you need to, is yours.** [The Vendor Dependency](Versioning-and-Compatibility#the-vendor-dependency-in-detail) sets out what each kind of vendor change looks like — the important ones are silent.
 
 ## Modification
 

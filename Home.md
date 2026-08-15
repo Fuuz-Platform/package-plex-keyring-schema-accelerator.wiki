@@ -22,6 +22,8 @@ This is the **schema layer** of the Plex keyring: somewhere to land every readab
 
 **Models only.** Connections, extraction flows and the endpoint switchboard are separate concerns and are not installed by this package.
 
+**Derived from Plex's published documentation, and pinned to it.** The models were generated from the API descriptions on `developers.plex.com` as of the dictionary date above — 283 read contracts, 359 response schemas, harvested and turned into models by a generator rather than written by hand. **Nothing Plex changes propagates here on its own.** See [How This Was Built](Overview#how-this-was-built) and [The Vendor Dependency](Versioning-and-Compatibility#the-vendor-dependency-in-detail).
+
 ---
 
 ## The One Thing To Know Before Installing

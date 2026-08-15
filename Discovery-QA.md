@@ -17,6 +17,7 @@ Binary questions. Each answer moves the accelerator into scope, out of scope, or
 | 4 | Do you have Plex API credentials for this PCN? | Standard | Nothing can be read |
 | 5 | Is your Plex tenant on the same API version as the 2026-08-05 dictionary? | Standard | Regenerate against your dictionary |
 | 6 | Do you use custom objects in Plex? | Custom — those endpoints need a further hop | Standard |
+| 6a | Do you have a process for noticing when Plex changes their API? | Standard | **Review** — vendor changes do not propagate to this accelerator; someone must own noticing |
 
 ## Scope of data
 

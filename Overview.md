@@ -17,6 +17,39 @@ Plex exposes roughly 280 read contracts across a dozen API families. Modelling t
 
 Every one of those is mechanical, and every one is easy to get subtly wrong in a way that surfaces months later as a query that quietly returns nothing. Generating them from Plex's own dictionary makes the work repeatable and makes a vendor schema change a regeneration rather than an archaeology exercise.
 
+## How This Was Built
+
+The models were not authored by hand and were not designed from a data dictionary someone wrote down. They were **derived from Plex's own published API documentation**, harvested from `developers.plex.com`.
+
+The portal is a single-page app whose backing documentation JSON is public and unauthenticated, and it effectively serves the OpenAPI documents:
+
+- one call returns the **whole catalogue** — 71 APIs, every operation;
+- one call per operation returns it fully expanded — typed parameters, request body and **response schemas**, with `Type`, `Format`, `Required`, nested `Properties` and examples.
+
+From that harvest — **283 read contracts across 71 APIs, resolving to 359 distinct response schemas, about 38 MB** — a generator produces the Fuuz models: one model per distinct response schema, a Fuuz type per field, and a relation wherever a reference resolves to another modelled entity.
+
+Three consequences worth understanding, because they explain most of this guide:
+
+**Coverage is a property of the generator.** Nothing was selected by hand, so nothing was left out because it was tedious. The accelerator ships the whole read surface and lets the site enable what it needs.
+
+**Field-level fidelity comes from Plex, not from us.** Types, formats and descriptions in these models are Plex's own. Where a field has no description, it is because Plex publishes none — 191 fields say so explicitly rather than restating their own name back at you.
+
+**The dictionary is dated, not versioned.** Plex publishes continuously and stamps a last-modified per operation, so the honest version of a harvest is the day it was taken. Every row records the stamp it was generated from in `sourceVersion`.
+
+> This is derived from Plex's **publicly published developer documentation**. No Plex source material, database schema or proprietary artifact is included or redistributed — the models are Fuuz artifacts derived from a public API description.
+
+---
+
+## The Vendor Dependency
+
+**This accelerator is a snapshot. Changes Plex makes to their API do not propagate to it.**
+
+There is no live link between `developers.plex.com` and an installed tenant. The models describe Plex as it was documented on **2026-08-05**, and they will keep describing that until someone re-harvests and republishes.
+
+See [Versioning & Compatibility](Versioning-and-Compatibility#the-vendor-dependency-in-detail) for what actually breaks, how each failure looks, and whose job it is to notice.
+
+---
+
 ## What Gets Installed
 
 | | |

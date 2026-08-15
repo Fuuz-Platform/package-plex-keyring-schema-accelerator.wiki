@@ -39,6 +39,40 @@ The same change **restored 8 real relations** that had been suppressed by a name
 
 **If you installed 0.5.0 or earlier, upgrade.** The relation count going down is the correction — what was removed could not have worked.
 
-## Compatibility with a changed Plex API
+## The Vendor Dependency, In Detail
 
-The models are generated from Plex's published dictionary. When Plex adds or changes endpoints, regenerate rather than hand-patch. The `sourceVersion` column on every row records which dictionary stamp produced the model that wrote it, so a vendor schema change shows up in the data before it shows up as a bug.
+**Nothing Plex changes reaches this accelerator on its own.**
+
+The models were derived from Plex's published API documentation as it stood on **2026-08-05** (see [How This Was Built](Overview#how-this-was-built)). There is no live connection between `developers.plex.com` and an installed tenant, and no mechanism by which a vendor change updates a deployed model. The schema is a snapshot, and it stays that snapshot until someone re-harvests the dictionary, regenerates, and publishes a new accelerator version.
+
+This is a property of the approach, not a defect to be fixed later. An accelerator that silently re-shaped itself when a vendor edited their documentation would be far worse: schema changes would arrive unannounced, mid-run, with no review and no version to roll back to.
+
+### What each kind of vendor change does
+
+| Plex does this | You see | Severity |
+|---|---|---|
+| **Adds an endpoint** | Nothing. It is simply absent — no model, no error | Invisible until someone asks for that object |
+| **Adds a field** to an existing response | The field arrives and is **silently discarded** — the mapping writes only fields the model declares | Invisible. Data you are entitled to is being dropped |
+| **Renames a field** | The old column stops being populated and goes null; the new one is discarded | Looks like "the data stopped coming" |
+| **Changes a field's type** | Type mismatch on write. Whole 500-row batch may be refused | Loud, and traceable |
+| **Removes an endpoint** | 404 on every run of that read flow | Loud |
+| **Changes a key** | Rows land under new identities; old rows are orphaned, not updated | **Quiet and expensive** — duplicates rather than an error |
+| **Adds a relationship** between objects | Not modelled. No relation, no traversal | Invisible |
+
+The dangerous rows are the invisible ones. A 404 gets noticed the same day; a silently discarded new field can go unnoticed for a year.
+
+### How to notice
+
+Every row carries **`sourceVersion`** — the dictionary stamp of the model that wrote it — and **`sourceUrl`**, the endpoint it came from. A row written today still stamped `2026-08-05` is telling you exactly how old the contract behind it is.
+
+`rawPayload` is the other half. It stores what Plex actually returned, verbatim, including fields the model does not declare. **Comparing `rawPayload` keys against the model's fields is how you detect a silently added or renamed field** — it is the only signal available for the invisible cases in the table above, and it is the main reason that column exists.
+
+### Whose job it is
+
+**The customer or implementing partner owns noticing.** MFGx publishes new accelerator versions when the dictionary is re-harvested, but is not monitoring your Plex tenant, is not subscribed to Plex's release notes on your behalf, and has no visibility into when your PCN is upgraded.
+
+A reasonable cadence: re-harvest and diff the dictionary whenever Plex announces an API release, and at minimum before any project that depends on an object you have not used before.
+
+### Re-harvesting
+
+Regenerate, do not hand-patch. A hand-edited model is overwritten by the next version and the edit is silently lost. The generator turns a vendor change into a rebuild rather than an investigation — that is the point of having generated the models in the first place.

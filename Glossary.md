@@ -10,7 +10,8 @@
 | **`id`** | Same value, copied by a create trigger — because the platform enforces a foreign key only when it targets `id`. |
 | **`dedupeKey`** | `sourceSystemId:externalId`. Not the local key — this is for the hub, where several spokes share a model. |
 | **`rawPayload`** | The verbatim vendor record for the row. |
-| **`sourceVersion`** | The dictionary stamp the model was generated from. |
+| **Dictionary** | A dated harvest of Plex's published API documentation from `developers.plex.com` — the catalogue, its operations and their response schemas. The models are generated from it. |
+| **`sourceVersion`** | The dictionary stamp the model was generated from. A row still stamped with an old date tells you how old the contract behind it is. |
 | **Forward relation** | Child → parent. `invoice.supplier`. |
 | **Reverse collection** | Parent → children. `supplier.supplierAccountsPayableInvoices`. A Fuuz relation is declared from both ends. |
 | **`loadLayer`** | Where an endpoint sits in the load order. Everything it references is in a lower layer. |

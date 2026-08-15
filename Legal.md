@@ -12,10 +12,12 @@ Nothing in this guide constitutes a commitment to build, maintain, or support an
 
 ## Third-Party Marks
 
-Plex and Plex Systems are trademarks of Rockwell Automation. This accelerator is not produced, endorsed, or supported by Rockwell Automation. It is generated from Plex's publicly published developer documentation and contains no Plex source material — the models are derived Fuuz artifacts.
+Plex and Plex Systems are trademarks of Rockwell Automation. This accelerator is not produced, endorsed, or supported by Rockwell Automation. It is generated from Plex's **publicly published developer documentation** at `developers.plex.com` and contains no Plex source material, database schema or proprietary artifact — the models are derived Fuuz artifacts describing a public API.
+
+Because the models are derived from that documentation as published on a stated date, they reflect Plex's API **as documented at that time only**. Changes Plex makes subsequently do not propagate to this accelerator, and nothing here constitutes a commitment to track the vendor's API on any schedule.
 
 ## Revision History
 
 | Version | Date | Author | Summary of Changes |
 |---|---|---|---|
-| 0.6.0 | 2026-08-15 | MFGx | Initial publication of this guide, against accelerator 0.6.0. |
+| 0.6.0 | 2026-08-15 | MFGx | Initial publication of this guide, against accelerator 0.6.0. Documents the derivation method and the vendor-dependency boundary. |
